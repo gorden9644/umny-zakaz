@@ -5,6 +5,7 @@
 - **Дашборд:** https://gorden9644.github.io/umny-zakaz/
 - **Питч, 5 слайдов:** https://gorden9644.github.io/umny-zakaz/slides.html
 - Текст слайдов: `slides.md`
+- **Файл презентации:** `Умный заказ.pptx` (6 страниц: титул и 5 слайдов, переходы push)
 
 ## Что внутри
 
