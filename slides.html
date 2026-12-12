@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умный заказ — питч</title>
+<style>
+  :root{--navy:#0f2a4a;--green:#1e9e5a;--muted:#6b7a90;--line:#e2e8f0;--bg:#f6f8fb}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:#12233a;
+       font:18px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .deck{height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .slide{display:none;width:min(1100px,100%);aspect-ratio:16/9;background:#fff;border:1px solid var(--line);
+         border-radius:18px;padding:56px 64px;flex-direction:column;justify-content:center;
+         box-shadow:0 18px 50px rgba(15,42,74,.08);overflow:auto}
+  .slide.active{display:flex}
+  .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  h1{font-size:44px;line-height:1.15;margin:0 0 18px;color:var(--navy)}
+  h2{font-size:34px;line-height:1.2;margin:0 0 20px;color:var(--navy)}
+  p{margin:0 0 14px;max-width:52em}
+  .num{color:var(--green);font-weight:800}
+  ul{margin:0;padding-left:22px}
+  li{margin:8px 0}
+  .quote{margin-top:18px;padding:16px 20px;border-left:4px solid var(--green);background:#f2f8f4;font-style:italic;border-radius:0 10px 10px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .metric{background:#f2f6fb;border-radius:14px;padding:18px 20px}
+  .metric b{display:block;font-size:30px;color:var(--navy)}
+  .metric span{color:var(--muted);font-size:15px}
+  .foot{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:13px}
+  nav.dots{position:fixed;bottom:16px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+  nav.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#c9d4e3;cursor:pointer;padding:0}
+  nav.dots button.on{background:var(--navy)}
+  @media (max-width:820px){
+    .slide{padding:28px 24px;aspect-ratio:auto;min-height:80vh}
+    h1{font-size:30px} h2{font-size:24px} p{font-size:16px}
+    .grid{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff}
+    .deck{height:auto;display:block;padding:0}
+    .slide{display:flex !important;page-break-after:always;border:0;box-shadow:none;border-radius:0;
+           width:100%;height:100vh;aspect-ratio:auto}
+    nav.dots{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="slide active">
+    <div class="kicker">Слайд 1 · Проблема</div>
+    <h1>Каждый вечер выбрасываем <span class="num">10-15 %</span> продуктов</h1>
+    <p>Пекарни и кофейни закупают «на глаз». Списания съедают до <span class="num">15 %</span> прибыли, и никто не знает точную цифру заказа на завтра.</p>
+    <div class="quote">«Выбрасываем тысяч на сорок в месяц. Рука не поднимается заказать меньше, а больше - уже убыток».</div>
+    <p style="margin-top:16px;color:var(--muted)">Владелец пекарни, 64 точки в опросе</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Слайд 2 · Пользователь и рынок</div>
+    <h2>Кто платит и сколько таких</h2>
+    <div class="grid">
+      <div>
+        <p><b>Пользователь:</b> владелец пекарни или кофейни, 1-5 точек, сам делает заказ поставщику вечером.</p>
+        <p><b>Рынок:</b> 7 500 точек в городе. Цель пилота - 1 %, это 75 точек.</p>
+      </div>
+      <div class="metric">
+        <b>7 500</b><span>точек в городе</span>
+        <div style="height:16px"></div>
+        <b>75</b><span>точек = 1 % рынка</span>
+      </div>
+    </div>
+    <p style="margin-top:20px"><b>Как находим первых:</b> через поставщиков. У Дениса 40 клиентов, он сам предлагает сервис как бонус к доставке.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Слайд 3 · Решение и пересмотр идеи</div>
+    <h2>Просили бонусные карты, сделали прогноз заказа</h2>
+    <div class="grid">
+      <div>
+        <p><b>Что показали данные:</b></p>
+        <ul>
+          <li>61 % владельцев не готовы платить за бонусы;</li>
+          <li>клиенты не ставят приложение ради баллов;</li>
+          <li>67 % заказывают продукты «на глаз».</li>
+        </ul>
+      </div>
+      <div>
+        <p><b>Что делаем:</b> сервис говорит точную цифру на завтра.</p>
+        <p>«Молоко - 18 литров». Расчёт по продажам, дню недели и погоде.</p>
+        <p>Одна кнопка: отправить заказ поставщику.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Слайд 4 · Деньги и пилот</div>
+    <h2>990 ₽ в месяц с точки</h2>
+    <div class="grid">
+      <div class="metric"><b>9 900 ₽</b><span>выручка с 10 точек</span></div>
+      <div class="metric"><b>3 900 ₽</b><span>прибыль: 9 900 - 6 000</span></div>
+    </div>
+    <p style="margin-top:18px">Расходы 600 ₽ на точку: ИИ и поддержка. При падении клиентов вдвое остаётся 5 точек: 4 950 ₽ выручки против 3 000 ₽ расходов. <b>Прибыль 1 950 ₽, всё ещё плюс.</b></p>
+    <p>Пилот: 10 точек, 3 месяца, замер списаний до и после.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Слайд 5 · Следующий шаг</div>
+    <h2>Проверяем одно допущение</h2>
+    <p><b>Главное допущение:</b> владелец поверит цифре от ИИ и закажет меньше, чем обычно.</p>
+    <div class="grid">
+      <div class="metric"><b>5</b><span>точек в эксперименте</span></div>
+      <div class="metric"><b>1 мес</b><span>списания до и после</span></div>
+    </div>
+    <p style="margin-top:18px">Метрика: доля списаний от выручки. Цель - с 12 % до 8 % за месяц. Не поверят - меняем подачу, а не продукт.</p>
+  </section>
+
+</div>
+
+<nav class="dots" id="dots"></nav>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  let i = 0;
+
+  slides.forEach((_, k) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Слайд ' + (k + 1));
+    b.addEventListener('click', () => go(k));
+    dots.appendChild(b);
+  });
+
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+    if (e.key.toLowerCase() === 'p') window.print();
+  });
+
+  go(0);
+</script>
+</body>
+</html>
